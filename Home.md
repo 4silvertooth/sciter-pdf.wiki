@@ -298,6 +298,23 @@ This wiki is direct adaptation of https://github.com/libharu/libharu/wiki for Sc
 * Returns
 	> When setRGBStroke() succeed, it returns HPDF_OK, Otherwise it returns error code and error-handler is invoked.
 
+### setRGBFill(r, g, b)
+* Description
+	> setRGBFill() sets the fill color.
+
+* Parameter
+	> r, g, b - The level of each color element. They must be between 0 and 1.
+
+* Returns
+	> When setRGBFill() succeed, it returns HPDF_OK, Otherwise it returns error code and error-handler is invoked.
+
+### fill()
+* Description
+	> fill() fills the current path using the nonzero winding number rule. 
+
+* Returns
+	> When fill() succeed, it returns HPDF_OK, Otherwise it returns error code and error-handler is invoked.
+
 ### setCharSpace(value)
 * Description
 	> setCharSpace() sets the character spacing for text showing.
@@ -339,9 +356,7 @@ This wiki is direct adaptation of https://github.com/libharu/libharu/wiki for Sc
 	> image - The handle of an image object.
 
 	> x, y - The lower-left point of the region where image is displayed.
-
 	> w - The width of the region where image is displayed.
-
 	> h - The height of the region where image is displayed.
 
 * Returns
@@ -357,6 +372,18 @@ This wiki is direct adaptation of https://github.com/libharu/libharu/wiki for Sc
 
 * Returns
 	> When circle() succeed, it returns HPDF_OK, Otherwise it returns error code and error-handler is invoked.
+
+### setDash(dash_pattern, num_elem, phase)
+* Description
+	> setDash() sets the dash pattern for lines in the page.
+
+* Parameter
+	> dash_pattern - Pattern of dashes and gaps used to stroke paths.
+	> num_elem - Number of elements in dash_pattern. 0 <= num_param <= 8.
+	>	phase - The phase in which the pattern begins (default is 0). 
+
+* Returns
+	> When setDash() succeed, it returns HPDF_OK, Otherwise it returns error code and error-handler is invoked.
 
 &nbsp;
 # `Class Image`
@@ -391,3 +418,22 @@ This wiki is direct adaptation of https://github.com/libharu/libharu/wiki for Sc
 
 * Returns
 	> When setMaskImage() succeed, it returns HPDF_OK. Otherwise it returns error code and an error-handler will be invoked. 
+	
+&nbsp;
+# `Class Font`
+## Properties:
+> **Font** doesn't have any Properties.
+
+## Methods:
+
+### getUnicodeWidth(code)
+* Description
+	> getUnicodeWidth() gets the width of a Unicode character in a specific font. Actual width of the character on the page can be calculated as follows:
+	> char_width = Font.getUnicodeWidth(UNICODE);
+  > let actual_width = char_width * FONT_SIZE / 1000;
+
+* Parameters
+	> code - A Unicode character.
+
+* Returns
+	> Returns character width on success. Otherwise, returns null.
